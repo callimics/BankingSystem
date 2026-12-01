@@ -1,5 +1,6 @@
 #Ignore .class files
 .class
+src/**/*.class
 
 #Ignore bin folder
 .vscode/
