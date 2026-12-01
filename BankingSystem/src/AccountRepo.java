@@ -4,6 +4,7 @@ public class AccountRepo {
 
     private final String name;
     private BigDecimal balance;
+
     public AccountRepo(String name, BigDecimal balance){
         this.name = name;
         this.balance = balance;
@@ -13,7 +14,7 @@ public class AccountRepo {
         return name;
     }
 
-    public BigDecimal getAmount(){
+    public BigDecimal getBalance(){
         return balance;
     }
 

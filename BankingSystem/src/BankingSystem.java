@@ -1,46 +1,18 @@
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 public class BankingSystem {
 
-    static String accountName = "John";
-    static double balance = 1000;
-
-    public static void deposit(double a) {
-
-        balance = balance + a;
-
-        System.out.println("Deposit successful!");
-        System.out.println("New Balance: " + balance);
+    AccountRepo account1 = new AccountRepo("John", new BigDecimal("1000"));
+    public void displayAccount(){
+        System.out.println("\nAccount Name: " + account1.getName());
+        System.out.println("Balance: " + account1.getBalance());
     }
 
-    public static void withdraw(double a) {
-
-        if (a <= balance) {
-
-            balance = balance - a;
-
-            System.out.println("Withdrawal successful!");
-            System.out.println("New Balance: " + balance);
-
-        } else {
-            System.out.println("Insufficient balance.");
-        }
-    }
-
-    public static void display() {
-
-        System.out.println("Account Name: " + accountName);
-        System.out.println("Balance: " + balance);
-    }
-
-    public static void main(String[] args) {    
-
-        Scanner sc = new Scanner(System.in);
-
-        int choice = 0;
-
-        do {
-
+    public void run(){
+        Scanner scan = new Scanner(System.in);
+        boolean running = true;
+        while (running){
             System.out.println("\n===== BANKING SYSTEM =====");
             System.out.println("1. Display Account");
             System.out.println("2. Deposit");
@@ -48,36 +20,43 @@ public class BankingSystem {
             System.out.println("4. Exit");
 
             System.out.print("Enter choice: ");
-            choice = sc.nextInt();
 
-            if (choice == 1) {
+            int choice = scan.nextInt();
+            BigDecimal amount;
 
-                display();
+            switch (choice){
+                case 1 ->
+                    displayAccount();
+                
+                case 2 ->{
+                    System.out.println("Enter Amount: ");
+                    amount = scan.nextBigDecimal();
+                    account1.deposit(amount);
+                    System.out.println("Deposit Successful!");
+                }
+                case 3 ->{
+                    System.out.println("Enter Amount: ");
+                    amount = scan.nextBigDecimal();
+                    account1.withdraw(amount);
+                    System.out.println("Withdraw Successful!");
+                }
+                case 4 ->{
+                    System.out.println("Exiting..");
+                    scan.close();
+                    running = false;
+                }
+                default ->{
+                    System.out.println("Invalid choice. Choose between 1 - 4");
+                }
 
-            } else if (choice == 2) {
-
-                System.out.print("Enter amount: ");
-                double amount = sc.nextDouble();
-
-                deposit(amount);
-
-            } else if (choice == 3) {
-
-                System.out.print("Enter amount: ");
-                double amount = sc.nextDouble();
-
-                withdraw(amount);
-
-            } else if (choice == 4) {
-
-                System.out.println("Thank you for banking!");
-
-            } else {
-
-                System.out.println("Invalid choice.");
             }
+        }
+    }
 
-        } while (choice != 4);
+    public static void main(String[] args) {    
+
+        BankingSystem bank = new BankingSystem();
+        bank.run();
 
     }
 }
